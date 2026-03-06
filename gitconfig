@@ -1,5 +1,5 @@
-# .gitconfig - MAIN BRANCH
-# Main branch dotfiles
+# .gitconfig - DEVELOP BRANCH
+# Develop branch dotfiles - more verbose/debugging
 
 [user]
 	# Set your name and email
@@ -11,16 +11,23 @@
 	autocrlf = input
 
 [alias]
-	# Main branch aliases - production focused
-	st = status
+	# Develop branch aliases - debugging focused
+	st = status -sb
 	co = checkout
-	br = branch
+	br = branch -vv
 	ci = commit
-	lg = log --oneline --graph --decorate
-	last = log -1 HEAD
+	lg = log --oneline --graph --decorate --all
+	last = log -1 HEAD --stat
+	show-files = show --stat --oneline
+	unstage = reset HEAD --
 
 [color]
 	ui = auto
+
+[color "diff"]
+	meta = yellow bold
+	commit = green bold
+	frag = magenta bold
 
 [push]
 	default = simple
@@ -31,3 +38,6 @@
 
 [init]
 	defaultBranch = main
+
+[log]
+	abbrevCommit = true
